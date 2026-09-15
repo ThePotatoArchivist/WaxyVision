@@ -24,8 +24,7 @@ public class CopperGolemWaxLayer extends RenderLayer<CopperGolemRenderState, Cop
                 WaxyVisionBuiltinTextures.COPPER_GOLEM_OVERLAY,
                 packedLight,
                 OverlayTexture.NO_OVERLAY,
-                renderState.outlineColor,
-                null
+                renderState.outlineColor
         );
     }
 }

@@ -37,11 +37,11 @@ public class ChestRendererMixin {
 
     @WrapOperation(
             method = "submit(Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;ILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;IIILnet/minecraft/client/resources/model/sprite/SpriteId;Lnet/minecraft/client/resources/model/sprite/SpriteGetter;I)V")
     )
-    private <T> void renderWaxed(SubmitNodeCollector instance, Model<T> model, T state, PoseStack poseStack, int lightCoords, int overlayCoords, int tintedColor, SpriteId sprite, SpriteGetter sprites, int outlineColor, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, Operation<Void> original, ChestRenderState chestRenderState) {
-        original.call(instance, model, state, poseStack, lightCoords, overlayCoords, tintedColor, sprite, sprites, outlineColor, crumblingOverlay);
+    private <T> void renderWaxed(SubmitNodeCollector instance, Model<T> model, T state, PoseStack poseStack, int lightCoords, int overlayCoords, int tintedColor, SpriteId sprite, SpriteGetter sprites, int outlineColor, Operation<Void> original, ChestRenderState chestRenderState) {
+        original.call(instance, model, state, poseStack, lightCoords, overlayCoords, tintedColor, sprite, sprites, outlineColor);
         if (!chestRenderState.getDataOrDefault(WaxyVision.WAXED, false)) return;
-        instance.order(1).submitModel(model, state, poseStack, lightCoords, overlayCoords, tintedColor, WaxyVisionBuiltinTextures.getChestOverlaySprite(chestRenderState.type), sprites, outlineColor, crumblingOverlay);
+        instance.order(1).submitModel(model, state, poseStack, lightCoords, overlayCoords, tintedColor, WaxyVisionBuiltinTextures.getChestOverlaySprite(chestRenderState.type), sprites, outlineColor);
     }
 }

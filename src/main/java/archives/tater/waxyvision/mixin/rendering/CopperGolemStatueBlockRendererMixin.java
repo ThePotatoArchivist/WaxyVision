@@ -33,11 +33,11 @@ public class CopperGolemStatueBlockRendererMixin {
 
     @WrapOperation(
             method = "submit(Lnet/minecraft/client/renderer/blockentity/state/CopperGolemStatueRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V")
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;III)V")
     )
-    private <S> void renderOverlay(SubmitNodeCollector instance, Model<? super S> model, S state, PoseStack poseStack, Identifier texture, int packedLight, int packedOverlay, int outlineColor, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, Operation<Void> original, CopperGolemStatueRenderState statueRenderState) {
-        original.call(instance, model, state, poseStack, texture, packedLight, packedOverlay, outlineColor, crumblingOverlay);
+    private <S> void renderOverlay(SubmitNodeCollector instance, Model<? super S> model, S state, PoseStack poseStack, Identifier texture, int packedLight, int packedOverlay, int outlineColor, Operation<Void> original, CopperGolemStatueRenderState statueRenderState) {
+        original.call(instance, model, state, poseStack, texture, packedLight, packedOverlay, outlineColor);
         if (!statueRenderState.getDataOrDefault(WaxyVision.WAXED, false)) return;
-        instance.order(1).submitModel(model, state, poseStack, WaxyVisionBuiltinTextures.COPPER_GOLEM_OVERLAY, packedLight, packedOverlay, outlineColor, crumblingOverlay);
+        instance.order(1).submitModel(model, state, poseStack, WaxyVisionBuiltinTextures.COPPER_GOLEM_OVERLAY, packedLight, packedOverlay, outlineColor);
     }
 }

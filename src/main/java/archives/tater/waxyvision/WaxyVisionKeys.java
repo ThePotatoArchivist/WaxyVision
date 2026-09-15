@@ -19,15 +19,15 @@ public class WaxyVisionKeys {
 
     public static final KeyMapping REQUIRE_ITEM_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key." + WaxyVision.MOD_ID + ".toggle_item_required",
-            InputConstants.Type.KEYSYM,
-            -1,
+            InputConstants.Type.KEYBOARD,
+            InputConstants.UNKNOWN.getValue(),
             KEY_CATEGORY
     ));
 
     public static final KeyMapping ENABLE_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key." + WaxyVision.MOD_ID + ".toggle_enabled",
-            InputConstants.Type.KEYSYM,
-            -1,
+            InputConstants.Type.KEYBOARD,
+            InputConstants.UNKNOWN.getValue(),
             KEY_CATEGORY
     ));
 
