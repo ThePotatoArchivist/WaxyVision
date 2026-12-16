@@ -6,11 +6,9 @@ import archives.tater.waxyvision.model.OverlayBlockStateModel;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientBlockEntityEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
-import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.fabricmc.fabric.api.resource.v1.reloader.ResourceReloaderKeys;
 import net.fabricmc.loader.api.FabricLoader;
 
 import net.minecraft.client.Minecraft;
@@ -21,7 +19,6 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.PackType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockState;
@@ -106,15 +103,12 @@ public class WaxyVision implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(OVERLAY_MODELS_KEY, overlayModels);
-		ResourceLoader.get(PackType.CLIENT_RESOURCES).addListenerOrdering(OVERLAY_MODELS_KEY, ResourceReloaderKeys.Client.MODELS);
-
-		ModelLoadingPlugin.register(pluginContext -> {
+		PreparableModelLoadingPlugin.register(overlayModels, (overlayModels, pluginContext) -> {
 			pluginContext.modifyBlockModelOnLoad().register((model, context) -> {
 				if (loadedModels == null) return model;
 				var state = context.state();
 
-				var overlayEntry = overlayModels.getEntry(state.getBlock());
+				var overlayEntry = overlayModels.get(state.getBlock());
 				if (overlayEntry == null) return model;
 
 				var overlayState = overlayEntry.definition().any();
