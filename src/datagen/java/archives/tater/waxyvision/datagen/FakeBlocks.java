@@ -3,6 +3,8 @@ package archives.tater.waxyvision.datagen;
 import archives.tater.waxyvision.OverlayModels;
 import archives.tater.waxyvision.WaxyVision;
 
+import net.fabricmc.api.ModInitializer;
+
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,7 +20,7 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 
 import java.util.function.Function;
 
-public class FakeBlocks {
+public class FakeBlocks implements ModInitializer {
 
     private static Block register(Identifier id, Function<BlockBehaviour.Properties, Block> factory) {
         var key = ResourceKey.create(Registries.BLOCK, id);
@@ -49,7 +51,8 @@ public class FakeBlocks {
     public static final Block HANGING_SIGN = register("hanging_sign", properties -> new CeilingHangingSignBlock(WoodType.PALE_OAK, properties));
     public static final Block WALL_HANGING_SIGN = register("wall_hanging_sign", properties -> new WallHangingSignBlock(WoodType.PALE_OAK, properties));
 
-    public static void init() {
+    @Override
+    public void onInitialize() {
 
     }
 

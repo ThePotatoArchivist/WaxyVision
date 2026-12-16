@@ -1,7 +1,5 @@
 package archives.tater.waxyvision;
 
-import archives.tater.waxyvision.datagen.FakeBlocks;
-
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
@@ -25,7 +23,5 @@ public class WaxyVisionCommon implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        if (System.getProperty("fabric-api.datagen") != null)
-            FakeBlocks.init();
     }
 }

@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "waxyvision-datagen",
+  "version": "1.0.0",
+  "entrypoints": {
+    "main": [
+      "archives.tater.waxyvision.datagen.FakeBlocks"
+    ],
+    "fabric-datagen": [
+      "archives.tater.waxyvision.datagen.WaxyVisionDataGenerator"
+    ]
+  }
+}

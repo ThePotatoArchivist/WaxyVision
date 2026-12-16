@@ -20,9 +20,6 @@
 		],
 		"main": [
 			"archives.tater.waxyvision.WaxyVisionCommon"
-		],
-		"fabric-datagen": [
-			"archives.tater.waxyvision.WaxyVisionDataGenerator"
 		]
 	},
 	"mixins": [
